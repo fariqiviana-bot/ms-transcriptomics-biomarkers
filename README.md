@@ -19,3 +19,9 @@ End-to-end bulk RNA-Seq transcriptomics pipeline to identify differentially expr
   - **Clean Matrix:** `60,285` genes × `18` samples (`int64`, `0 NaN`, `0` duplicates).
   - **Expression Filtering Preview:** `28,324` reliably expressed genes (at least 10 counts in at least 3 samples).
   - **Library Size QC:** Range `15.45M`–`25.24M` reads (median `20.96M`, max/min ratio `1.63x`); no failed samples or group-level depth bias.
+ 
+- **Week 2 — Clinical Confounders, PCA & Cell-Type Audit (`02_ms_confounders_pca.ipynb`):**
+  - **Confounder Balance (Control `n=7` vs. MS `n=11`):** `Gender` (Fisher's exact `p = 1.000`) and `Age` (Mann-Whitney `p = 0.294`) are balanced, whereas **`PMI`** shows significant imbalance (`p = 0.0127`; Control median `27.0h` vs. MS `19.0h`), requiring covariate adjustment in Week 3 modeling.
+  - **PCA (`28,324` filtered genes, `log2(CPM + 1)`):** `PC1` (`42.25%`) + `PC2` (`11.14%`) capture `53.39%` of total variance. Clinical/technical variables (`PMI`, `Age`, `Gender`, `Library_Size`) showed no significant association with `PC1`/`PC2` (`p > 0.08`).
+  - **Silent Biological Artifact Detected:** `PC1` loading inspection and cell-type marker heatmap revealed strong grey-matter/neuronal contamination (`Neuronal_Score` `7.84–8.58` vs. `2.16–5.07` baseline, paired with reduced myelin markers `MBP`/`MOG`) in 3 samples (`SPMS_NAWM_10`, `SPMS_NAWM_12`, `SPMS_NAWM_13`), while `PPMS_NAWM_06` reflects true neuroinflammatory signal (`AIF1`/`PTPRC` high).
+  - **Week 3 Modeling Plan:** Primary `PyDESeq2` comparison (`MS` vs. `Control`) adjusting for `PMI` and continuous `Neuronal_Score`, accompanied by a sensitivity analysis excluding the 3 grey-matter-flagged samples (`n = 15`).
