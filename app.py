@@ -200,7 +200,10 @@ st.markdown(
         border-radius: 24px;
         padding: 1.25rem 1.4rem;
         box-shadow: 0 1px 2px rgba(24, 32, 29, 0.03), 0 8px 22px rgba(24, 32, 29, 0.03);
-        height: 100%;
+        min-height: 152px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
     }
     .kpi-tag {
         display: inline-block;
